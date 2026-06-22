@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Waiting for Authentication{% endblock %}
+{% block content %}
+<div class="booth-hero text-center">
+    <div class="card stat-card p-4">
+        <div class="status-circle waiting">
+            <i class="bi bi-hourglass-split"></i>
+        </div>
+        <h4>Waiting for Election Commissioner</h4>
+        <p class="text-muted">{{ session.student.name }} ({{ session.student.student_id }})</p>
+        <p class="text-muted small">Please wait while the Election Commissioner verifies your identity.</p>
+
+        <form method="post" action="{% url 'booth:cancel' session.id %}" class="mt-3">
+            {% csrf_token %}
+            <button class="btn btn-outline-secondary">Cancel</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+const STATUS_URL = "{% url 'booth:session_status' session.id %}";
+const VOTE_URL = "{% url 'booth:vote' session.id %}";
+const ENTRY_URL = "{% url 'booth:entry' %}";
+</script>
+<script src="{% static 'js/booth.js' %}"></script>
+{% endblock %}

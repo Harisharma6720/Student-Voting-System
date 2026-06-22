@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Voting Booth Login{% endblock %}
+{% block content %}
+<div class="booth-hero">
+    <div class="card stat-card p-4">
+        <div class="text-center mb-3">
+            <i class="bi bi-display display-4 text-warning"></i>
+            <h3>Voting Booth</h3>
+        </div>
+        {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">{{ form.username }}</div>
+            <div class="mb-3">{{ form.password }}</div>
+            <button type="submit" class="btn btn-warning btn-xl w-100 text-white">Sign In</button>
+        </form>
+        <div class="text-center mt-3">
+            <a href="{% url 'accounts:role_select' %}" class="text-muted small">&larr; Back to role selection</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Commissioner Panel{% endblock %}
+{% block content %}
+<div class="row justify-content-center mb-4">
+    <div class="col-lg-6">
+        <div class="card stat-card p-4">
+            <h4 class="text-center mb-1"><i class="bi bi-person-badge"></i> Authenticate a Voter</h4>
+            <p class="text-muted text-center small">Verify the student in person, then enter their Student ID.</p>
+            {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+            <form method="post">
+                {% csrf_token %}
+                <input type="text" name="student_id" class="form-control student-id-input mb-3"
+                       placeholder="Student ID" autofocus required autocomplete="off">
+                <button type="submit" class="btn btn-success btn-xl w-100">
+                    <i class="bi bi-check-circle"></i> Authenticate
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <h5 class="text-muted"><i class="bi bi-hourglass-split"></i> Authenticated - Waiting to Check In</h5>
+        <div id="waiting-list" class="d-flex flex-column gap-2">
+            {% for session in waiting %}
+            <div class="card stat-card p-3 d-flex flex-row justify-content-between align-items-center" id="session-{{ session.id }}">
+                <div>
+                    <div class="fw-semibold">{{ session.student.name }}</div>
+                    <div class="text-muted small">{{ session.student.student_id }} &middot; {{ session.student.student_class }}</div>
+                </div>
+                <form method="post" action="{% url 'commissioner:revoke' session.id %}" onsubmit="return confirm('Revoke this authentication?');">
+                    {% csrf_token %}
+                    <button class="btn btn-sm btn-outline-danger"><i class="bi bi-x-circle"></i> Revoke</button>
+                </form>
+            </div>
+            {% empty %}
+            <p id="waiting-empty" class="text-muted">No one waiting right now.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <h5 class="text-muted"><i class="bi bi-display"></i> Currently Voting</h5>
+        <div id="voting-now-list" class="d-flex flex-column gap-2">
+            {% for session in voting_now %}
+            <div class="card stat-card p-3" id="session-{{ session.id }}">
+                <div class="fw-semibold">{{ session.student.name }}</div>
+                <div class="text-muted small">{{ session.student.student_id }} &middot; at {{ session.booth.name }}</div>
+            </div>
+            {% empty %}
+            <p id="voting-now-empty" class="text-muted">No one voting right now.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<h5 class="text-muted mt-5">Recent Activity</h5>
+<div class="table-responsive">
+    <table class="table table-sm">
+        <thead><tr><th>Student</th><th>Booth</th><th>Status</th><th>Time</th></tr></thead>
+        <tbody>
+            {% for session in recent %}
+            <tr>
+                <td>{{ session.student.name }} ({{ session.student.student_id }})</td>
+                <td>{{ session.booth.name|default:"-" }}</td>
+                <td>
+                    {% if session.status == 'CLOSED' %}<span class="badge bg-success">Completed</span>
+                    {% else %}<span class="badge bg-secondary">Revoked</span>{% endif %}
+                </td>
+                <td class="small text-muted">{{ session.authenticated_at|date:"H:i:s" }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4" class="text-muted text-center">No activity yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+const ACTIVE_JSON_URL = "{% url 'commissioner:active_json' %}";
+const REVOKE_URL_TEMPLATE = "{% url 'commissioner:revoke' 0 %}";
+const CSRF_TOKEN = "{{ csrf_token }}";
+</script>
+<script src="{% static 'js/commissioner.js' %}"></script>
+{% endblock %}

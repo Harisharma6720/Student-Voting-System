@@ -1,0 +1,11 @@
+Django>=4.2,<5.0
+python-decouple>=3.8
+openpyxl>=3.1
+Pillow>=10.0
+
+# Choose ONE database driver depending on DB_ENGINE in your .env
+psycopg2-binary>=2.9      # for PostgreSQL
+# mysqlclient>=2.2        # for MySQL (uncomment if you use MySQL; needs system libmysqlclient-dev)
+
+# Optional, only needed if you build a REST API on top of this project
+djangorestframework>=3.14

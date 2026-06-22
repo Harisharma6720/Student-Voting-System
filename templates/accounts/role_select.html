@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Welcome - Student Election System{% endblock %}
+{% block content %}
+<div class="text-center mb-5">
+    <h1 class="fw-bold text-primary"><i class="bi bi-mortarboard-fill"></i> Student Election System</h1>
+    <p class="text-muted fs-5">Choose how you'd like to sign in</p>
+</div>
+<div class="row justify-content-center g-4">
+    <div class="col-12 col-sm-6 col-lg-3">
+        <a href="{% url 'accounts:admin_login' %}" class="text-decoration-none">
+            <div class="card stat-card h-100 text-center p-4">
+                <i class="bi bi-shield-lock display-3 text-primary mb-3"></i>
+                <h4 class="text-dark">Main Administrator</h4>
+                <p class="text-muted">Manage booths, students, candidates & results</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-12 col-sm-6 col-lg-3">
+        <a href="{% url 'accounts:commissioner_login' %}" class="text-decoration-none">
+            <div class="card stat-card h-100 text-center p-4">
+                <i class="bi bi-person-badge display-3 text-success mb-3"></i>
+                <h4 class="text-dark">Election Commissioner</h4>
+                <p class="text-muted">Authenticate voters at any booth</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-12 col-sm-6 col-lg-3">
+        <a href="{% url 'accounts:booth_login' %}" class="text-decoration-none">
+            <div class="card stat-card h-100 text-center p-4">
+                <i class="bi bi-display display-3 text-warning mb-3"></i>
+                <h4 class="text-dark">Voting Booth</h4>
+                <p class="text-muted">Student check-in & voting station</p>
+            </div>
+        </a>
+    </div>
+</div>
+{% endblock %}

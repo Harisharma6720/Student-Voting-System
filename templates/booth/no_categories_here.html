@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}No Categories Here{% endblock %}
+{% block content %}
+<div class="booth-hero text-center">
+    <div class="card stat-card p-4">
+        <i class="bi bi-signpost-2 display-3 text-info mb-2"></i>
+        <h4>{{ student.name }}</h4>
+        <p class="text-muted">There's nothing for you to vote on at <strong>{{ booth.name }}</strong> right now.</p>
+
+        {% if remaining_elsewhere %}
+        <p class="text-muted small mb-2">You still have these categories waiting:</p>
+        <ul class="list-group mb-3 text-start">
+            {% for cat in remaining_elsewhere %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                {{ cat.name }}
+                <span class="badge bg-info text-dark">{{ cat.booth_names }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+        <p class="text-muted small">Please check in at one of those booths - you won't need to see the
+            Election Commissioner again.</p>
+        {% endif %}
+
+        <a href="{% url 'booth:entry' %}" class="btn btn-primary btn-xl w-100">Done Here</a>
+    </div>
+</div>
+{% endblock %}

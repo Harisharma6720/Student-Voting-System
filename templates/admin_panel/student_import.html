@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Import Students from Excel{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card stat-card p-4">
+            <h4 class="mb-2"><i class="bi bi-file-earmark-excel text-success"></i> Import Students from Excel</h4>
+            <p class="text-muted small">
+                Required columns (any order): <strong>Student ID</strong>, <strong>Name</strong>,
+                <strong>Class</strong>, <strong>House</strong>, <strong>Categories</strong>
+                (comma-separated category names that already exist in the system).
+            </p>
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="mb-3">{{ form.excel_file }}</div>
+                <button class="btn btn-success btn-xl w-100"><i class="bi bi-upload"></i> Upload & Import</button>
+            </form>
+            <a href="{% url 'admin_panel:student_list' %}" class="btn btn-outline-secondary btn-sm mt-3">&larr; Back to Students</a>
+        </div>
+
+        {% if result %}
+        <div class="card stat-card p-4 mt-4">
+            <h5>Import Result</h5>
+            <p>
+                <span class="badge bg-success">{{ result.created }} created</span>
+                <span class="badge bg-info text-dark">{{ result.updated }} updated</span>
+                {% if result.errors %}<span class="badge bg-danger">{{ result.errors|length }} row issue(s)</span>{% endif %}
+            </p>
+            {% if result.errors %}
+            <div class="table-responsive">
+                <table class="table table-sm">
+                    <thead><tr><th>Row</th><th>Issue</th></tr></thead>
+                    <tbody>
+                        {% for row_number, message in result.errors %}
+                        <tr><td>{{ row_number }}</td><td class="text-danger">{{ message }}</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

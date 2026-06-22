@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ mode }} Student{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card stat-card p-4">
+            <h4 class="mb-3">{{ mode }} Student</h4>
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label">Student ID</label>
+                    {{ form.student_id }}
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Name</label>
+                    {{ form.name }}
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Class</label>
+                    {{ form.student_class }}
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">House</label>
+                    {{ form.house }}
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Eligible Categories</label>
+                    <div class="border rounded p-2">{{ form.categories }}</div>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary btn-xl flex-grow-1">Save</button>
+                    <a href="{% url 'admin_panel:student_list' %}" class="btn btn-outline-secondary btn-xl">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

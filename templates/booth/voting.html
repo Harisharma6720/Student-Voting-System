@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Vote - {{ category.name }}{% endblock %}
+{% block content %}
+<div class="text-center mb-3">
+    <h3>{{ category.name }}</h3>
+    <p class="text-muted">{{ student.name }} ({{ student.student_id }}) &middot; Category {{ completed|add:1 }} of {{ total_categories }}</p>
+    <div class="progress category-progress mx-auto" style="max-width: 500px;">
+        <div class="progress-bar bg-success" style="width: {% widthratio completed total_categories 100 %}%"></div>
+    </div>
+</div>
+
+{% if error %}<div class="alert alert-danger text-center">{{ error }}</div>{% endif %}
+
+<form method="post" id="vote-form">
+    {% csrf_token %}
+    <input type="hidden" name="candidate_id" id="candidate_id" value="">
+    <div class="row g-3 justify-content-center">
+        {% for candidate in candidates %}
+        <div class="col-6 col-md-4 col-lg-3">
+            <div class="card candidate-card" onclick="selectCandidate({{ candidate.id }}, this)">
+                {% if candidate.photo %}
+                    <img src="{{ candidate.photo.url }}" class="candidate-photo" alt="{{ candidate.name }}">
+                {% else %}
+                    <div class="candidate-photo-placeholder"><i class="bi bi-person-fill"></i></div>
+                {% endif %}
+                <div class="p-3 text-center">
+                    {% if candidate.symbol %}
+                        <img src="{{ candidate.symbol.url }}" class="candidate-symbol mb-2" alt="symbol">
+                    {% endif %}
+                    <div class="fw-bold fs-5">{{ candidate.name }}</div>
+                    {% if candidate.student_class %}<div class="text-muted small">{{ candidate.student_class }}</div>{% endif %}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-muted text-center">No candidates available for this category.</p>
+        {% endfor %}
+    </div>
+
+    <div class="text-center mt-4">
+        <button type="submit" class="btn btn-success btn-xl px-5" id="submit-btn" disabled>
+            <i class="bi bi-check-circle"></i> Submit Vote
+        </button>
+    </div>
+</form>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+function selectCandidate(id, el) {
+    document.getElementById('candidate_id').value = id;
+    document.querySelectorAll('.candidate-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    document.getElementById('submit-btn').disabled = false;
+}
+</script>
+{% endblock %}

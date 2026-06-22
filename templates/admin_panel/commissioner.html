@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Election Commissioner{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2><i class="bi bi-person-badge"></i> Election Commissioner</h2>
+    <a href="{% url 'admin_panel:dashboard' %}" class="btn btn-outline-secondary btn-sm">&larr; Dashboard</a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card stat-card p-4">
+            {% if commissioner %}
+                <div class="text-center mb-3">
+                    <i class="bi bi-check-circle-fill text-success display-4"></i>
+                    <h5 class="mt-2">Commissioner Account Active</h5>
+                    <p class="text-muted">Name: {{ commissioner.full_name|default:"-" }}</p>
+                    <p class="text-muted small">Username: {{ commissioner.user.username }}</p>
+                </div>
+                <form method="post" action="{% url 'admin_panel:commissioner_regenerate' %}"
+                      onsubmit="return confirm('Generate a new password for this account? The old one will stop working immediately.');">
+                    {% csrf_token %}
+                    <button class="btn btn-warning btn-xl w-100">
+                        <i class="bi bi-arrow-repeat"></i> Regenerate Credentials
+                    </button>
+                </form>
+            {% else %}
+                <div class="text-center mb-3">
+                    <i class="bi bi-person-plus display-4 text-secondary"></i>
+                    <h5 class="mt-2">No Election Commissioner account yet</h5>
+                    <p class="text-muted">Create the single, system-wide Election Commissioner account
+                        used to authenticate voters at every booth.</p>
+                </div>
+                <form method="post" action="{% url 'admin_panel:commissioner_create' %}">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Full Name (optional)</label>
+                        {{ form.full_name }}
+                    </div>
+                    <button class="btn btn-success btn-xl w-100">
+                        <i class="bi bi-plus-circle"></i> Generate Commissioner Account
+                    </button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

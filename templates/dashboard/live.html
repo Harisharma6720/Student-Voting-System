@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Live Results Dashboard{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-graph-up-arrow"></i> Live Results Dashboard</h2>
+    <a href="{% url 'admin_panel:dashboard' %}" class="btn btn-outline-secondary btn-sm">&larr; Admin Home</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="card stat-card p-3 text-center">
+            <div class="stat-value text-primary" id="stat-total-votes">{{ data.total_votes }}</div>
+            <div class="text-muted small">Total Votes Cast</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card stat-card p-3 text-center">
+            <div class="stat-value text-success" id="stat-students-voted">{{ data.students_who_voted }}</div>
+            <div class="text-muted small">Students Who Voted</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card stat-card p-3 text-center">
+            <div class="stat-value text-info" id="stat-total-students">{{ data.total_students }}</div>
+            <div class="text-muted small">Total Eligible Students</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card stat-card p-3 text-center">
+            <div class="stat-value text-warning" id="stat-turnout">{{ data.turnout_pct }}%</div>
+            <div class="text-muted small">Overall Turnout</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-6">
+        <div class="card stat-card p-3">
+            <h5>Votes by Category</h5>
+            <canvas id="categoryChart" height="220"></canvas>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card stat-card p-3">
+            <h5>Votes by Booth</h5>
+            <canvas id="boothChart" height="220"></canvas>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="card stat-card p-3">
+            <h5>Candidate-wise Results</h5>
+            <canvas id="candidateChart" height="120"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="card stat-card p-3">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <h5 class="mb-0"><i class="bi bi-table"></i> Detailed Vote Count</h5>
+        <span class="text-muted small">Updates automatically</span>
+    </div>
+    <div id="resultsTable">
+        {% for cat in data.categories %}
+        <div class="mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h6 class="text-primary mb-0">{{ cat.name }}</h6>
+                <span class="badge bg-dark">{{ cat.vote_count }} total vote{{ cat.vote_count|pluralize }}</span>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-sm table-hover align-middle mb-0">
+                    <thead>
+                        <tr><th>Candidate</th><th class="text-end">Votes</th><th class="text-end">% of Category</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for cand in cat.candidates %}
+                        <tr {% if cand.is_leading %}class="table-success"{% endif %}>
+                            <td>{{ cand.name }}{% if cand.is_leading %} <i class="bi bi-trophy-fill text-warning"></i>{% endif %}</td>
+                            <td class="text-end fw-semibold">{{ cand.vote_count }}</td>
+                            <td class="text-end text-muted">{{ cand.pct_of_category }}%</td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="3" class="text-muted text-center">No candidates in this category.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-muted text-center py-4">No categories yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+const DATA_URL = "{% url 'dashboard:data_json' %}";
+const REFRESH_MS = 5000;
+</script>
+<script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}

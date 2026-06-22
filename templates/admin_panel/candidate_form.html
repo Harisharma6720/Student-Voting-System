@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{{ mode }} Candidate{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card stat-card p-4">
+            <h4 class="mb-3">{{ mode }} Candidate</h4>
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label">Name</label>
+                    {{ form.name }}
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Category / Position</label>
+                    {{ form.category }}
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Class</label>
+                    {{ form.student_class }}
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Photo</label>
+                    {{ form.photo }}
+                    {% if form.instance.photo %}
+                        <img src="{{ form.instance.photo.url }}" class="mt-2" style="height:80px;border-radius:8px;">
+                    {% endif %}
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Election Symbol</label>
+                    {{ form.symbol }}
+                    {% if form.instance.symbol %}
+                        <img src="{{ form.instance.symbol.url }}" class="mt-2 candidate-symbol">
+                    {% endif %}
+                </div>
+                <div class="form-check mb-3">
+                    {{ form.is_active }}
+                    <label class="form-check-label">Active</label>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary btn-xl flex-grow-1">Save</button>
+                    <a href="{% url 'admin_panel:candidate_list' %}" class="btn btn-outline-secondary btn-xl">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

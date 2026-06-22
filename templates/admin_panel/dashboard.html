@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h2 class="mb-4">Main Administrator Dashboard</h2>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-2">
+        <div class="card stat-card p-3 text-center">
+            <div class="stat-value text-primary">{{ booth_count }}</div>
+            <div class="text-muted small">Booths</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-2">
+        <div class="card stat-card p-3 text-center">
+            <div class="stat-value text-success">{{ student_count }}</div>
+            <div class="text-muted small">Students</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-2">
+        <div class="card stat-card p-3 text-center">
+            <div class="stat-value text-warning">{{ candidate_count }}</div>
+            <div class="text-muted small">Candidates</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-2">
+        <div class="card stat-card p-3 text-center">
+            <div class="stat-value text-info">{{ category_count }}</div>
+            <div class="text-muted small">Categories</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-2">
+        <div class="card stat-card p-3 text-center">
+            <div class="stat-value text-danger">{{ vote_count }}</div>
+            <div class="text-muted small">Votes Cast</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-2">
+        <div class="card stat-card p-3 text-center">
+            <div class="stat-value {% if commissioner_exists %}text-success{% else %}text-danger{% endif %}">
+                {% if commissioner_exists %}<i class="bi bi-check-circle"></i>{% else %}<i class="bi bi-x-circle"></i>{% endif %}
+            </div>
+            <div class="text-muted small">Commissioner Set Up</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-12 col-sm-6 col-lg-4">
+        <a href="{% url 'admin_panel:booth_list' %}" class="text-decoration-none">
+            <div class="card stat-card p-4 h-100">
+                <i class="bi bi-display fs-1 text-primary"></i>
+                <h5 class="mt-2 text-dark">Voting Booths</h5>
+                <p class="text-muted mb-0">Create booths & generate login credentials</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-12 col-sm-6 col-lg-4">
+        <a href="{% url 'admin_panel:commissioner_view' %}" class="text-decoration-none">
+            <div class="card stat-card p-4 h-100">
+                <i class="bi bi-person-badge fs-1 text-success"></i>
+                <h5 class="mt-2 text-dark">Election Commissioner</h5>
+                <p class="text-muted mb-0">Generate / regenerate commissioner account</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-12 col-sm-6 col-lg-4">
+        <a href="{% url 'admin_panel:category_list' %}" class="text-decoration-none">
+            <div class="card stat-card p-4 h-100">
+                <i class="bi bi-bookmark-star fs-1 text-info"></i>
+                <h5 class="mt-2 text-dark">Election Categories</h5>
+                <p class="text-muted mb-0">School Captain, Vice Captain, House Captain...</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-12 col-sm-6 col-lg-4">
+        <a href="{% url 'admin_panel:student_list' %}" class="text-decoration-none">
+            <div class="card stat-card p-4 h-100">
+                <i class="bi bi-people fs-1 text-warning"></i>
+                <h5 class="mt-2 text-dark">Students</h5>
+                <p class="text-muted mb-0">Add manually or import from Excel</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-12 col-sm-6 col-lg-4">
+        <a href="{% url 'admin_panel:candidate_list' %}" class="text-decoration-none">
+            <div class="card stat-card p-4 h-100">
+                <i class="bi bi-person-vcard fs-1 text-danger"></i>
+                <h5 class="mt-2 text-dark">Candidates</h5>
+                <p class="text-muted mb-0">Photos, symbols, positions & categories</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-12 col-sm-6 col-lg-4">
+        <a href="{% url 'dashboard:live' %}" class="text-decoration-none">
+            <div class="card stat-card p-4 h-100 bg-dark text-white">
+                <i class="bi bi-graph-up-arrow fs-1"></i>
+                <h5 class="mt-2">Live Results Dashboard</h5>
+                <p class="text-white-50 mb-0">Real-time votes, turnout & charts</p>
+            </div>
+        </a>
+    </div>
+</div>
+{% endblock %}
